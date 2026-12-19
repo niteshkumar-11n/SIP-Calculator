@@ -64,13 +64,25 @@ Reference example: ₹5,000 per month for 10 years at 12% returns ₹6,00,000 in
 Inputs: amount ₹100–₹10,00,000 (whole rupees), annual rate 0–30%, period 1–40 whole years. These are demonstration limits, not investment recommendations. Returns are illustrative; no tax, expense ratio, inflation or volatility modeling.
 
 ## Folder structure
+
+Install dependencies once with `npm ci` at the repository root. The two npm workspaces share one lockfile.
+
 ```
-app/          Next pages, root layout and Tailwind CSS
-components/   Interactive calculator, inputs, chart, saved scenarios
-lib/          Shared validation and financial calculations
-server/       Express app, Mongo/Mongoose models and server startup
-tests/        Formula, validation and API tests
+frontend/
+  app/              Next.js page, layout and Tailwind styles
+  components/       Calculator, charts and history UI
+backend/
+  app.js            Express routes and validation
+  index.js          Standalone Node.js startup
+  models.js         MongoDB users and saved plans
+  vercel.js         Serverless database connection and Express handler
+  tests/            API integration tests
+shared/             SIP calculation, validation and formula tests
+app/                Next.js page entry points
+pages/api/          Next.js API routing adapter
 ```
+
+Keep the Vercel root directory at the repository root. Run `npm run dev` for the frontend and `npm run dev:api` for standalone Express with the root .env. Run `npm test` for both suites.
 
 Research references: https://kuberzo.com/ and https://kuberzo.com/sip-calculator. The design is inspired by the brand without reproducing its proprietary interface or logo.
 

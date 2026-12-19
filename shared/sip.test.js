@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {calculateSip,validateSip,DEFAULTS} from '../lib/sip.js';
+import {calculateSip,validateSip,DEFAULTS} from './sip.js';
 test('Matches reference default (beginning-of-month SIP)',()=>assert.deepEqual(calculateSip(DEFAULTS),{invested:600000,returns:561695,total:1161695}));
 test('Zero return equals principal',()=>assert.deepEqual(calculateSip({amount:1000,rate:0,years:1}),{invested:12000,returns:0,total:12000}));
 test('Rejects blank, non-finite, strings, negative, fractional amount or years and out-of-bounds',()=>{

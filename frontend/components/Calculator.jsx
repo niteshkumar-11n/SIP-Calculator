@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
 import { TrendingUp, Calculator as CalcIcon, ChevronRight, History, RotateCcw, BookmarkPlus, Download, Trash2, Info, ShieldCheck, SlidersHorizontal, CalendarDays, Wallet, CircleHelp } from 'lucide-react';
-import { DEFAULTS, LIMITS, validateSip, calculateSip, formatINR, compactINR } from '../lib/sip';
+import { DEFAULTS, LIMITS, validateSip, calculateSip, formatINR, compactINR } from '../../shared/sip.js';
 const API = (process.env.NEXT_PUBLIC_API_BASE_URL || '').replace(/\/$/, '');
 const HISTORY_KEY='kuberzo.sip.history.v1';
 const SESSION_KEY='kuberzo.sip.session.v1';

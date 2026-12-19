@@ -4,7 +4,7 @@ import cors from 'cors';
 import { rateLimit } from 'express-rate-limit';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
-import { calculateSip,validateSip } from '../lib/sip.js';
+import { calculateSip,validateSip } from '../shared/sip.js';
 
 export function createApp({ repository, corsOrigin='', staticDir=null }){
   const app=express();

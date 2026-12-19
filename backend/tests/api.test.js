@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {createApp} from '../server/app.js';
+import {createApp} from '../app.js';
 import {randomUUID} from 'node:crypto';
 
 test('API validates, computes server-side and isolates guest history',async()=>{

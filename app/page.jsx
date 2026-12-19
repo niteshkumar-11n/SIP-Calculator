@@ -1,2 +1,1 @@
-import Calculator from '../components/Calculator';
-export default function Home() { return <Calculator/>; }
+export { default } from '../frontend/app/page';
