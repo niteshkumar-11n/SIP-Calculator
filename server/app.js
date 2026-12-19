@@ -4,11 +4,11 @@ import cors from 'cors';
 import { rateLimit } from 'express-rate-limit';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
-import { existsSync } from 'node:fs';
 import { calculateSip,validateSip } from '../lib/sip.js';
 
 export function createApp({ repository, corsOrigin='', staticDir=null }){
   const app=express();
+  if (process.env.VERCEL) app.set('trust proxy', 1);
   app.disable('x-powered-by');
   app.use(helmet({contentSecurityPolicy:{directives:{...helmet.contentSecurityPolicy.getDefaultDirectives(),'script-src':["'self'","'unsafe-inline'"],'style-src':["'self'","'unsafe-inline'"],'img-src':["'self'",'data:'],'connect-src':["'self'"]}}}));
   if(corsOrigin){app.use('/api',cors({origin:corsOrigin,methods:['GET','POST','DELETE'],allowedHeaders:['Content-Type','Authorization']}));}
@@ -40,7 +40,7 @@ export function createApp({ repository, corsOrigin='', staticDir=null }){
     res.sendStatus(204);
   });
   app.use('/api',(_req,res)=>res.status(404).json({error:'Endpoint not found'}));
-  if(staticDir && existsSync(staticDir)){
+  if(staticDir){
     app.use(express.static(staticDir,{index:'index.html'}));
     app.get('/',(_req,res)=>res.sendFile(path.join(staticDir,'index.html')));
   }

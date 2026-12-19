@@ -73,3 +73,12 @@ tests/        Formula, validation and API tests
 ```
 
 Research references: https://kuberzo.com/ and https://kuberzo.com/sip-calculator. The design is inspired by the brand without reproducing its proprietary interface or logo.
+
+### Vercel production
+Vercel builds Next.js with an Express API at /api/health, /api/calculate and /api/history.
+For Atlas, set MONGODB_URI as a **sensitive server-only** Production variable in Vercel and redeploy.
+Use an Atlas database user scoped to readWrite on kuberzo_sip, allow the deployment's outbound
+network through Atlas network access, and leave NEXT_PUBLIC_API_BASE_URL unset for automatic
+same-origin API selection. Only the route prefix is exposed to the browser.
+Without the secret, plans stay in browser storage and the history endpoint returns 503.
+Existing browser-only plans are not uploaded automatically. Export them before switching.
